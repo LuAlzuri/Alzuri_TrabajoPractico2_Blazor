@@ -1,0 +1,57 @@
+﻿@page "/login"
+
+<div class="card" style="width: 30rem; padding: 50px; margin: 0 auto;">
+
+<h3>Iniciar sesion</h3>
+
+<div class="mb-3">
+    <label class="form-label">Ingrese usuario</label>
+    <input type="text"
+           class="form-control"
+           @bind="usuario" />
+</div>
+
+<div class="mb-3">
+    <label class="form-label">Ingrese contraseña</label>
+    <input type="password"
+           class="form-control"
+           @bind="contrasena" />
+</div>
+
+<button class="btn btn-primary"
+        @onclick="ValidarLogin">
+    Ingresar
+</button>
+
+@if (!string.IsNullOrEmpty(mensaje))
+{
+    <div class="mt-3 alert @(accesoPermitido ? "alert-success" : "alert-danger")">
+        @mensaje
+    </div>
+}
+</div>
+
+@code {
+
+    private string usuario = string.Empty;
+
+    private string contrasena = string.Empty;
+
+    private string mensaje = string.Empty;
+
+    private bool accesoPermitido = false;
+
+    private void ValidarLogin()
+    {
+        if (usuario == "alumno" && contrasena == "1234")
+        {
+            accesoPermitido = true;
+            mensaje = "Acceso permitido. Bienvenido al sistema.";
+        }
+        else
+        {
+            accesoPermitido = false;
+            mensaje = "Usuario o contraseña incorrectos.";
+        }
+    }
+}

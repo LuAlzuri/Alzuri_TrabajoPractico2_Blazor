@@ -1,0 +1,28 @@
+﻿<tr>
+    <td>@Id</td>
+
+    <td>@Nombre</td>
+
+    <td>@Email</td>
+
+    <td>@Domicilio</td>
+
+    <td>@FechaNacimiento.ToShortDateString()</td>
+    <td>
+        @RutaImagen
+    </td>
+</tr>
+
+@code {
+    [Parameter] public int Id { get; set; }
+
+    [Parameter] public string Nombre { get; set; } = string.Empty;
+
+    [Parameter] public string Email { get; set; } = string.Empty;
+
+    [Parameter] public string Domicilio { get; set; } = string.Empty;
+
+    [Parameter] public DateTime FechaNacimiento { get; set; }
+
+    [Parameter] public string RutaImagen { get; set; } = string.Empty;
+}

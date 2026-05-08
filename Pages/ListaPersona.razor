@@ -1,0 +1,68 @@
+﻿@page "/listapersona"
+@using Alzuri_TrabajoPractico2.Componetes
+
+<h3>Listado de personas</h3>
+
+@if (personas.Count == 0)
+{
+    <p>Cargando personas...</p>
+}
+else
+{
+
+    <table class="table">
+        <thead>
+            <tr class="table-danger">
+                <th scope="col">#</th>
+                <th scope="col">Nombre Completo</th>
+                <th scope="col">Mail</th>
+                <th scope="col">Domicilio</th>
+                <th scope="col">Fecha de nacimiento</th>
+                <th scope="col">Ruta de imagen</th>
+            </tr>
+        </thead>
+        <tbody>
+                @foreach (Persona persona in personas)
+                {
+                <TarjetaPersona 
+                                Id="@persona.Id"
+                                Nombre="@persona.NombreCompleto"
+                                Email="@persona.Email"
+                                Domicilio="@persona.Domicilio"
+                                FechaNacimiento="@persona.FechaNacimiento"
+                                RutaImagen="@persona.RutaImagen" />
+                }
+
+        </tbody>
+    </table>
+
+}
+
+@code {
+    private List<Persona> personas = new List<Persona>();
+    protected override async Task OnInitializedAsync()
+    {
+        await Task.Delay(1000);
+        personas = new List<Persona>
+        {
+            new Persona { Id = 1, NombreCompleto = "Ana Montiel", Email = "anamontiel@gmail.com", Domicilio = "Calle 123", FechaNacimiento = new DateTime(1990, 5, 15), RutaImagen = "Images/perfil.png" },
+            new Persona { Id = 2, NombreCompleto = "Carlos Ramirez", Email = "carlosramirez@gmail.com", Domicilio = "Avenida San Martin 456", FechaNacimiento = new DateTime(1988, 3, 22), RutaImagen = "Images/perfil.png" },
+
+            new Persona { Id = 3, NombreCompleto = "Lucia Fernandez", Email = "luciafernandez@gmail.com", Domicilio = "Belgrano 789", FechaNacimiento = new DateTime(1995, 7, 10), RutaImagen = "Images/perfil.png" },
+
+            new Persona { Id = 4, NombreCompleto = "Matias Gomez", Email = "matiasgomez@gmail.com", Domicilio = "Mitre 321", FechaNacimiento = new DateTime(1992, 11, 5), RutaImagen = "Images/perfil.png" },
+
+            new Persona { Id = 5, NombreCompleto = "Sofia Torres", Email = "sofiatorres@gmail.com", Domicilio = "Rivadavia 654", FechaNacimiento = new DateTime(1998, 1, 18), RutaImagen = "Images/perfil.png" },
+
+            new Persona { Id = 6, NombreCompleto = "Diego Perez", Email = "diegoperez@gmail.com", Domicilio = "25 de Mayo 741", FechaNacimiento = new DateTime(1985, 9, 30), RutaImagen = "Images/perfil.png" },
+
+            new Persona { Id = 7, NombreCompleto = "Valentina Lopez", Email = "valentinalopez@gmail.com", Domicilio = "Urquiza 852", FechaNacimiento = new DateTime(2000, 4, 12), RutaImagen = "Images/perfil.png" },
+
+            new Persona { Id = 8, NombreCompleto = "Federico Castro", Email = "federicocastro@gmail.com", Domicilio = "España 963", FechaNacimiento = new DateTime(1991, 6, 25), RutaImagen = "Images/perfil.png" },
+
+            new Persona { Id = 9, NombreCompleto = "Camila Ruiz", Email = "camilaruiz@gmail.com", Domicilio = "Sarmiento 147", FechaNacimiento = new DateTime(1997, 8, 9), RutaImagen = "Images/perfil.png" },
+
+            new Persona { Id = 10, NombreCompleto = "Juan Molina", Email = "juanmolina@gmail.com", Domicilio = "Alvear 258", FechaNacimiento = new DateTime(1989, 12, 2), RutaImagen = "Images/perfil.png" }
+        };
+    }
+}
